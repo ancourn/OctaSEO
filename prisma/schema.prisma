@@ -1,0 +1,189 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String?
+  plan          String   @default("free") // free, pro, beta
+  stripeId      String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  // Relations
+  waitlistEntry WaitlistEntry?
+  referrals     Referral[] @relation("Referrer")
+  referredBy    Referral?  @relation("Referred")
+  analytics     UserAnalytics[]
+  sessions      Session[]
+  licenses      License[]
+  experiments  SEOExperiment[]
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  title     String
+  content   String?
+  published Boolean  @default(false)
+  authorId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model WaitlistEntry {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  name        String?
+  position    Int
+  referredBy  String?
+  status      String   @default("waiting") // waiting, invited, accepted, rejected
+  inviteCode  String?  @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  user        User?    @relation(fields: [email], references: [email])
+}
+
+model Referral {
+  id          String   @id @default(cuid())
+  referrerId  String
+  referredId  String   @unique
+  code        String   @unique
+  status      String   @default("pending") // pending, completed, rewarded
+  reward      Int      @default(0) // points or days of free access
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  referrer    User     @relation("Referrer", fields: [referrerId], references: [id])
+  referred    User     @relation("Referred", fields: [referredId], references: [id])
+}
+
+model UserAnalytics {
+  id              String   @id @default(cuid())
+  userId          String
+  eventType       String   // signup, login, analysis, payment, etc.
+  eventData       String?  // JSON string for additional data
+  ipAddress       String?
+  userAgent       String?
+  createdAt       DateTime @default(now())
+  
+  // Relations
+  user            User     @relation(fields: [userId], references: [id])
+}
+
+model Session {
+  id              String   @id @default(cuid())
+  userId          String
+  token           String   @unique
+  expiresAt       DateTime
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  
+  // Relations
+  user            User     @relation(fields: [userId], references: [id])
+}
+
+model License {
+  id                  String   @id @default(cuid())
+  key                 String   @unique
+  userId              String
+  tier                String   // free, pro, enterprise
+  status              String   @default("active") // active, expired, revoked, suspended
+  features            String?  // JSON string for enabled features
+  platformRestrictions String? // JSON string for allowed platforms
+  dailyLimit          Int?     // Daily usage limit
+  monthlyLimit        Int?     // Monthly usage limit
+  expiresAt           DateTime?
+  lastUsedAt          DateTime?
+  usageCount          Int      @default(0)
+  metadata            String?  // JSON string for additional data
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  
+  // Relations
+  user                User     @relation(fields: [userId], references: [id])
+  usage               LicenseUsage[]
+}
+
+model LicenseUsage {
+  id          String   @id @default(cuid())
+  licenseId   String
+  platform    String   // web, chrome-extension, wordpress-plugin
+  ipAddress   String?
+  userAgent   String?
+  metadata    String?  // JSON string for additional data
+  createdAt   DateTime @default(now())
+  
+  // Relations
+  license     License  @relation(fields: [licenseId], references: [id])
+}
+
+model SEOExperiment {
+  id                  String   @id @default(cuid())
+  userId              String
+  name                String
+  description         String?
+  type                String   // title, meta, content, structure, technical
+  hypothesis          String
+  targetMetric        String   // ctr, ranking, traffic, conversions
+  baselineValue       Float?
+  expectedImprovement Float?
+  status              String   @default("draft") // draft, running, paused, completed, cancelled
+  duration            DateTime? // Expected duration
+  autoOptimize        Boolean  @default(false)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  startedAt           DateTime?
+  completedAt         DateTime?
+  
+  // Relations
+  user                User     @relation(fields: [userId], references: [id])
+  variations          SEOExperimentVariation[]
+  results             SEOExperimentResult[]
+}
+
+model SEOExperimentVariation {
+  id          String   @id @default(cuid())
+  experimentId String
+  name        String
+  description String?
+  changes     String   // JSON string of changes
+  isControl   Boolean  @default(false)
+  weight      Float    @default(50.0)
+  createdAt   DateTime @default(now())
+  
+  // Relations
+  experiment SEOExperiment @relation(fields: [experimentId], references: [id])
+  results     SEOExperimentResult[]
+}
+
+model SEOExperimentResult {
+  id           String   @id @default(cuid())
+  experimentId String
+  variationId  String?
+  metric       String
+  value        Float
+  sampleSize   Int
+  confidence   Float?
+  significance Float?
+  createdAt    DateTime @default(now())
+  metadata     String?  // JSON string for additional data
+  
+  // Relations
+  experiment   SEOExperiment @relation(fields: [experimentId], references: [id])
+  variation    SEOExperimentVariation? @relation(fields: [variationId], references: [id])
+}
