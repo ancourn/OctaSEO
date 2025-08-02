@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO AI Pro - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <!-- Header -->
+    <header class="options-header">
+      <div class="header-content">
+        <div class="logo-section">
+          <img src="icons/icon48.png" alt="SEO AI Pro" class="logo">
+          <h1>SEO AI Pro Settings</h1>
+        </div>
+        <button id="backBtn" class="back-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Back to Extension
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="options-main">
+      <!-- License Section -->
+      <section class="settings-section">
+        <h2>License & Subscription</h2>
+        <div class="license-card">
+          <div class="license-info">
+            <div class="license-status">
+              <span id="currentLicenseStatus" class="license-badge free">Free</span>
+              <span id="licenseEmail">Not logged in</span>
+            </div>
+            <div class="license-features">
+              <div id="freeFeatures" class="feature-list">
+                <h4>Free Features:</h4>
+                <ul>
+                  <li>Basic SEO analysis</li>
+                  <li>Page score calculation</li>
+                  <li>Issue highlighting</li>
+                  <li>Export to JSON</li>
+                </ul>
+              </div>
+              <div id="proFeatures" class="feature-list" style="display: none;">
+                <h4>Pro Features:</h4>
+                <ul>
+                  <li>Advanced AI-powered analysis</li>
+                  <li>Unlimited page analysis</li>
+                  <li>Competitor analysis</li>
+                  <li>Keyword research</li>
+                  <li>Technical SEO audit</li>
+                  <li>Priority support</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="license-actions">
+            <button id="activateLicenseBtn" class="primary-btn">Activate License</button>
+            <button id="upgradeBtn" class="secondary-btn">Upgrade to Pro</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- General Settings -->
+      <section class="settings-section">
+        <h2>General Settings</h2>
+        <div class="settings-group">
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" id="autoAnalyze" class="setting-checkbox">
+              Auto-analyze pages on load
+            </label>
+            <p class="setting-description">Automatically analyze pages when they finish loading</p>
+          </div>
+          
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" id="showNotifications" class="setting-checkbox">
+              Show notifications
+            </label>
+            <p class="setting-description">Display notifications for analysis results</p>
+          </div>
+          
+          <div class="setting-item">
+            <label class="setting-label" for="theme">Theme</label>
+            <select id="theme" class="setting-select">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="system">System</option>
+            </select>
+          </div>
+          
+          <div class="setting-item">
+            <label class="setting-label" for="language">Language</label>
+            <select id="language" class="setting-select">
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+              <option value="ja">Japanese</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analysis Settings -->
+      <section class="settings-section">
+        <h2>Analysis Settings</h2>
+        <div class="settings-group">
+          <div class="setting-item">
+            <label class="setting-label" for="analysisDepth">Analysis Depth</label>
+            <select id="analysisDepth" class="setting-select">
+              <option value="basic">Basic (Fast)</option>
+              <option value="standard">Standard (Recommended)</option>
+              <option value="deep">Deep (Thorough)</option>
+            </select>
+            <p class="setting-description">Deeper analysis provides more insights but takes longer</p>
+          </div>
+          
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" id="includeCompetitorAnalysis" class="setting-checkbox">
+              Include competitor analysis
+            </label>
+            <p class="setting-description">Analyze top-ranking competitors for current page keywords</p>
+          </div>
+          
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" id="enableRealTime" class="setting-checkbox">
+              Enable real-time analysis
+            </label>
+            <p class="setting-description">Get instant feedback as you edit content (Pro feature)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data & Privacy -->
+      <section class="settings-section">
+        <h2>Data & Privacy</h2>
+        <div class="settings-group">
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" id="analyticsEnabled" class="setting-checkbox">
+              Help improve SEO AI Pro
+            </label>
+            <p class="setting-description">Send anonymous usage data to help us improve the extension</p>
+          </div>
+          
+          <div class="setting-item">
+            <label class="setting-label">
+              <input type="checkbox" id="localDataOnly" class="setting-checkbox">
+              Store data locally only
+            </label>
+            <p class="setting-description">Keep all analysis data on your device (limits some features)</p>
+          </div>
+          
+          <div class="setting-item">
+            <button id="clearDataBtn" class="danger-btn">Clear All Data</button>
+            <p class="setting-description">Remove all analysis history and settings</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="settings-section">
+        <h2>About</h2>
+        <div class="about-info">
+          <div class="info-item">
+            <span class="info-label">Version:</span>
+            <span id="extensionVersion" class="info-value">1.0.0</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Last Updated:</span>
+            <span id="lastUpdated" class="info-value">Just now</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Support:</span>
+            <a href="https://seo-ai-pro.com/support" class="info-link">Get Help</a>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Privacy Policy:</span>
+            <a href="https://seo-ai-pro.com/privacy" class="info-link">View Policy</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="options-footer">
+      <div class="footer-actions">
+        <button id="saveBtn" class="primary-btn">Save Settings</button>
+        <button id="resetBtn" class="secondary-btn">Reset to Defaults</button>
+      </div>
+      <div class="footer-links">
+        <a href="https://seo-ai-pro.com" target="_blank">Website</a>
+        <a href="https://seo-ai-pro.com/docs" target="_blank">Documentation</a>
+        <a href="https://seo-ai-pro.com/contact" target="_blank">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- License Activation Modal -->
+  <div id="licenseModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Activate License</h3>
+        <button id="closeLicenseModal" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="licenseKey">License Key</label>
+          <input type="text" id="licenseKey" class="form-input" placeholder="Enter your license key">
+        </div>
+        <div class="form-group">
+          <label for="licenseEmail">Email Address</label>
+          <input type="email" id="licenseEmailInput" class="form-input" placeholder="Enter your email">
+        </div>
+        <div id="licenseError" class="error-message" style="display: none;"></div>
+        <div class="modal-actions">
+          <button id="validateLicenseBtn" class="primary-btn">Activate</button>
+          <button id="cancelLicenseBtn" class="secondary-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

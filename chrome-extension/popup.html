@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO AI Pro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <div class="popup-header">
+      <div class="logo-section">
+        <img src="icons/icon48.png" alt="SEO AI Pro" class="logo">
+        <div>
+          <h1 class="app-title">SEO AI Pro</h1>
+          <div class="license-status">
+            <span id="licenseBadge" class="license-badge free">Free</span>
+          </div>
+        </div>
+      </div>
+      <button id="settingsBtn" class="icon-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="popup-content">
+      <!-- Current Tab Analysis -->
+      <div id="currentAnalysis" class="analysis-section">
+        <div class="section-header">
+          <h2>Current Page Analysis</h2>
+          <button id="analyzeBtn" class="analyze-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+            </svg>
+            Analyze
+          </button>
+        </div>
+        
+        <div id="analysisResults" class="analysis-results" style="display: none;">
+          <!-- Score Display -->
+          <div class="score-section">
+            <div class="score-circle" id="scoreCircle">
+              <span id="scoreValue">--</span>
+            </div>
+            <div class="score-details">
+              <div class="score-label" id="scoreLabel">Analyzing...</div>
+              <div class="score-url" id="scoreUrl"></div>
+            </div>
+          </div>
+
+          <!-- Quick Metrics -->
+          <div class="metrics-grid">
+            <div class="metric-item">
+              <div class="metric-value" id="wordCount">--</div>
+              <div class="metric-label">Words</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value" id="headingCount">--</div>
+              <div class="metric-label">Headings</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value" id="imageCount">--</div>
+              <div class="metric-label">Images</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value" id="linkCount">--</div>
+              <div class="metric-label">Links</div>
+            </div>
+          </div>
+
+          <!-- Top Issues -->
+          <div class="issues-section">
+            <h3>Top Issues</h3>
+            <div id="issuesList" class="issues-list">
+              <!-- Issues will be populated here -->
+            </div>
+          </div>
+        </div>
+
+        <div id="analysisPlaceholder" class="analysis-placeholder">
+          <div class="placeholder-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 11H3v10h6V11zm6-7H9v17h6V4zm6 3h-6v14h6V7z"></path>
+            </svg>
+          </div>
+          <p>Click "Analyze" to get SEO insights for this page</p>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <button id="highlightBtn" class="action-btn" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+          </svg>
+          Highlight Issues
+        </button>
+        <button id="exportBtn" class="action-btn" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Export
+        </button>
+        <button id="historyBtn" class="action-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          History
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="popup-footer">
+      <button id="upgradeBtn" class="upgrade-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+        </svg>
+        Upgrade to Pro
+      </button>
+      <div class="footer-links">
+        <a href="#" id="optionsLink">Settings</a>
+        <a href="#" id="helpLink">Help</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Analyzing page...</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
